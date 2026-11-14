@@ -1,0 +1,59 @@
+# ======================================================================
+# CONFIGURACIÓN OPTIMIZADA HOSTINGER (APACHE / LITESPEED) - REFORMAS CENTER
+# ======================================================================
+
+# 1. Página de Error 404 Personalizada
+ErrorDocument 404 /404.html
+
+# 2. Forzar HTTPS y Redirección Canónica
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Forzar HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Unificar dominio sin www hacia www.reformascenter.es (solo en producción)
+  RewriteCond %{HTTP_HOST} ^reformascenter\.es$ [NC]
+  RewriteRule ^ https://www.reformascenter.es%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# 3. Tipos MIME modernos (WebP y AVIF)
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/avif .avif
+  AddCharset UTF-8 .html .css .js .xml .txt
+</IfModule>
+
+# 4. Compresión GZIP / Deflate para carga ultrarrápida
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/xml application/xhtml+xml application/rss+xml application/javascript application/x-javascript application/json image/svg+xml
+</IfModule>
+
+# 5. Caché del Navegador (1 año para imágenes WebP/AVIF/PNG, 1 mes para CSS/JS)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 7 days"
+  ExpiresByType text/html "access plus 1 hour"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>
+
+# 6. Cabeceras de Seguridad y Control de Caché
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.(webp|avif|png|jpg|jpeg|svg|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# 7. Impedir listado de directorios
+Options -Indexes

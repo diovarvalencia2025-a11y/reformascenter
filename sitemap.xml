@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.reformascenter.es/</loc>
+    <lastmod>2026-11-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+    <!-- Imagen Principal Hero y Costa de Tarragona -->
+    <image:image>
+      <image:loc>https://www.reformascenter.es/imagenes/hero.webp</image:loc>
+      <image:title>Reformas Center - Reformas Integrales y Diseño de Interiores en Tarragona, Reus y Cambrils</image:title>
+      <image:geo_location>Tarragona, Cataluña, España</image:geo_location>
+    </image:image>
+
+    <!-- Servicios Principales -->
+    <image:image>
+      <image:loc>https://www.reformascenter.es/imagenes/reformas-integrales.avif</image:loc>
+      <image:title>Reformas Integrales en Tarragona, Reus y Cambrils - Reformas Center</image:title>
+      <image:geo_location>Tarragona, España</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.reformascenter.es/imagenes/reforma-cocinas.avif</image:loc>
+      <image:title>Reforma de Cocinas a Medida en Tarragona, Reus y Cambrils</image:title>
+      <image:geo_location>Reus, Tarragona, España</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.reformascenter.es/imagenes/reforma-banos.avif</image:loc>
+      <image:title>Reforma de Baños Modernos en Tarragona, Reus y Cambrils</image:title>
+      <image:geo_location>Cambrils, Tarragona, España</image:geo_location>
+    </image:image>
+
+    <!-- Galería Geolocalizada: 1-3 Tarragona, 4-6 Reus, 7-9 Cambrils -->
+    <image:image>
+      <image:loc>https://www.reformascenter.es/imagenes/carrusel1.webp</image:loc>
+      <image:title>Reforma de Cocina con Isla en Tarragona - Reformas Center</image:title>
+      <image:caption>Reformas Center en Tarragona. Especialistas en reformas integrales de viviendas, cocinas, baños, pladur, pintura y fontanería en Tarragona capital y alrededores.</image:caption>
+      <image:geo_location>Tarragona, Cataluña, España</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.reformascenter.es/imagenes/carrusel2.webp</image:loc>
+      <image:title>Reforma de Baño Suite con Plato de Ducha en Tarragona - Reformas Center</image:title>
+      <image:caption>Reformas Center en Tarragona. Especialistas en reformas integrales de viviendas, cocinas, baños, pladur, pintura y fontanería en Tarragona capital y alrededores.</image:caption>
+      <image:geo_location>Tarragona, Cataluña, España</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.reformascenter.es/imagenes/carrusel3.webp</image:loc>
+      <image:title>Reforma de Cocina Moderna a Medida en Tarragona - Reformas Center</image:title>
+      <image:caption>Reformas Center en Tarragona. Especialistas en reformas integrales de viviendas, cocinas, baños, pladur, pintura y fontanería en Tarragona capital y alrededores.</image:caption>
+      <image:geo_location>Tarragona, Cataluña, España</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.reformascenter.es/imagenes/carrusel4.webp</image:loc>
+      <image:title>Reforma de Baño de Diseño en Reus - Suelo Hidráulico y Grifería Dorada</image:title>
+      <image:caption>Reformas Center - Servicio de reformas integrales en Reus. Renovación completa de pisos, cocinas, baños, albañilería, pladur y pintura con presupuesto sin compromiso en Reus.</image:caption>
+      <image:geo_location>Reus, Cataluña, España</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.reformascenter.es/imagenes/carrusel5.webp</image:loc>
+      <image:title>Reforma de Cocina y Encimera de Granito en Reus - Reformas Center</image:title>
+      <image:caption>Reformas Center - Servicio de reformas integrales en Reus. Renovación completa de pisos, cocinas, baños, albañilería, pladur y pintura con presupuesto sin compromiso en Reus.</image:caption>
+      <image:geo_location>Reus, Cataluña, España</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.reformascenter.es/imagenes/carrusel6.webp</image:loc>
+      <image:title>Reforma Integral y Escalera Volada en Reus - Reformas Center</image:title>
+      <image:caption>Reformas Center - Servicio de reformas integrales en Reus. Renovación completa de pisos, cocinas, baños, albañilería, pladur y pintura con presupuesto sin compromiso en Reus.</image:caption>
+      <image:geo_location>Reus, Cataluña, España</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.reformascenter.es/imagenes/carrusel7.webp</image:loc>
+      <image:title>Reforma de Baño Completo en Cambrils - Reformas Center</image:title>
+      <image:caption>Reformas Center - Empresa de reformas integrales en Cambrils. Especialistas en remodelación de apartamentos, chalets, cocinas, baños y terrazas en Cambrils.</image:caption>
+      <image:geo_location>Cambrils, Cataluña, España</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.reformascenter.es/imagenes/carrusel8.webp</image:loc>
+      <image:title>Reforma de Cocina con Isla e Iluminación en Cambrils - Reformas Center</image:title>
+      <image:caption>Reformas Center - Empresa de reformas integrales en Cambrils. Especialistas en remodelación de apartamentos, chalets, cocinas, baños y terrazas en Cambrils.</image:caption>
+      <image:geo_location>Cambrils, Cataluña, España</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.reformascenter.es/imagenes/carrusel9.webp</image:loc>
+      <image:title>Reforma de Baño Moderno y Porcelánico en Cambrils - Reformas Center</image:title>
+      <image:caption>Reformas Center - Empresa de reformas integrales en Cambrils. Especialistas en remodelación de apartamentos, chalets, cocinas, baños y terrazas en Cambrils.</image:caption>
+      <image:geo_location>Cambrils, Cataluña, España</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.reformascenter.es/imagenes/transformando-espacios-tarragona.webp</image:loc>
+      <image:title>Transformando espacios, remodelando vidas en Tarragona - Reformas Center</image:title>
+      <image:caption>Reformas Center en Tarragona. Especialistas en reformas integrales de viviendas, cocinas, baños, pladur, pintura y fontanería en Tarragona capital y alrededores.</image:caption>
+      <image:geo_location>Tarragona, Cataluña, España</image:geo_location>
+    </image:image>
+  </url>
+</urlset>
