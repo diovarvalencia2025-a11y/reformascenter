@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
+  <meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reformas Center | Reformas Integrales, Cocinas y Baños en Tarragona, Reus y Cambrils</title>
@@ -226,8 +227,8 @@
   }
   </script>
   
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="tailwind.css">
   
   <!-- Google Fonts: Inter / Plus Jakarta Sans & Caveat / Playfair para el toque de autor -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -238,32 +239,9 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Swiper CSS para el carrusel moderno -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="swiper/swiper-bundle.min.css" />
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            handwriting: ['"Caveat"', 'cursive'],
-          },
-          colors: {
-            navy: {
-              800: '#0f172a',
-              900: '#0b132b',
-              950: '#070c1d',
-            },
-            gold: {
-              400: '#f0c775',
-              500: '#dca456',
-              600: '#c58b3c',
-            }
-          }
-        }
-      }
-    }
-  </script>
+
 
   <style>
     /* Swiper Coverflow 3D & Stories Style */
@@ -367,6 +345,10 @@
     }
 
     /* 3. Enlaces con línea expansiva desde el centro */
+    #mobileMenu a[aria-current="location"] {
+      color: #dca456;
+    }
+
     .nav-link-glow {
       position: relative;
       padding-top: 0.5rem;
@@ -581,7 +563,7 @@
 
     <!-- Menú Desplegable Móvil -->
     <div id="mobileMenu" class="hidden md:hidden bg-[#070c1e] border-t border-white/10 px-6 py-6 space-y-4 text-sm font-medium text-slate-300">
-      <a href="#inicio" class="block text-[#dca456] py-1">Inicio</a>
+      <a href="#inicio" aria-current="location" class="block hover:text-[#dca456] py-1">Inicio</a>
       <a href="#servicios" class="block hover:text-[#dca456] py-1">Servicios</a>
       <a href="#galeria" class="block hover:text-[#dca456] py-1">Galería</a>
       <a href="#opiniones" class="block hover:text-[#dca456] py-1">Opiniones</a>
@@ -1381,7 +1363,7 @@
   </div>
 
   <!-- Swiper JS CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script defer src="swiper/swiper-bundle.min.js"></script>
 
   <!-- Script Inicialización Swiper, Presupuesto Directo & Menú Móvil -->
   <script>
@@ -1416,43 +1398,31 @@
     mobileMenuBtn.addEventListener('click', () => {
       mobileMenu.classList.toggle('hidden');
     });
-    // Cerrar menú móvil al hacer clic en cualquier enlace
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-      });
-    });
+    const sectionLinks = document.querySelectorAll('#mainHeader nav a[href^="#"], #mobileMenu > a[href^="#"]');
+    sectionLinks.forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
-    // Swiper Carousel 3D Coverflow estilo Stories / Tarjetas Verticales
-    const swiper = new Swiper('.myProjectsSwiper', {
-      effect: 'coverflow',
-      grabCursor: true,
-      centeredSlides: true,
-      slidesPerView: 'auto',
-      loop: true,
-      spaceBetween: 15,
-      preventClicks: false,
-      preventClicksPropagation: false,
-      coverflowEffect: {
-        rotate: 0,
-        stretch: 0,
-        depth: 110,
-        modifier: 1.8,
-        slideShadows: false,
-      },
-      autoplay: {
-        delay: 3800,
-        disableOnInteraction: false,
-      },
-      pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-        bulletActiveClass: 'custom-bullet-active',
-      },
-      navigation: {
-        nextEl: '#swiperNextBtn',
-        prevEl: '#swiperPrevBtn',
-      },
+        const destination = link.getAttribute('href');
+        const section = document.getElementById(destination.slice(1));
+        if (!section) return;
+
+        event.preventDefault();
+        mobileMenu.classList.add('hidden');
+        const header = document.getElementById('mainHeader');
+        const top = section.getBoundingClientRect().top + window.scrollY - header.offsetHeight;
+        window.scrollTo({ top: Math.max(0, top) });
+
+        sectionLinks.forEach(item => {
+          const selected = item.getAttribute('href') === destination;
+          item.classList.toggle('active', selected);
+          if (selected) {
+            item.setAttribute('aria-current', 'location');
+          } else {
+            item.removeAttribute('aria-current');
+          }
+        });
+      });
     });
 
     // 4. Fondo interactivo del header: evolución al scroll y al mover el cursor
@@ -1532,12 +1502,12 @@
           });
           const result = await response.json();
 
-          if (response.ok) {
+          if (response.ok && (result?.success === true || result?.success === 'true')) {
             estado.className = 'rounded-xl p-4 text-xs leading-relaxed border bg-emerald-50 border-emerald-200 text-emerald-900 mt-3';
             estado.innerHTML = '<div class="font-bold text-emerald-800 flex items-center gap-2 mb-1"><i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i> ¡Mensaje enviado con éxito!</div>Hemos recibido tu solicitud correctamente. Nuestro equipo de <strong>Reformas Center</strong> te contactará muy pronto.';
             formPresupuesto.reset();
           } else {
-            throw new Error(result.message || 'Error al enviar');
+            throw new Error(result?.message || 'Error al enviar');
           }
         } catch (err) {
           estado.className = 'rounded-xl p-4 text-xs leading-relaxed border bg-amber-50 border-amber-200 text-amber-900 mt-3';
@@ -1583,6 +1553,42 @@
           if (banner) banner.classList.remove('hidden');
         }
       } catch (e) {}
+    });
+  </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof Swiper !== 'function') return;
+
+      new Swiper('.myProjectsSwiper', {
+        effect: 'coverflow',
+        grabCursor: true,
+        centeredSlides: true,
+        slidesPerView: 'auto',
+        loop: true,
+        spaceBetween: 15,
+        preventClicks: false,
+        preventClicksPropagation: false,
+        coverflowEffect: {
+          rotate: 0,
+          stretch: 0,
+          depth: 110,
+          modifier: 1.8,
+          slideShadows: false,
+        },
+        autoplay: {
+          delay: 3800,
+          disableOnInteraction: false,
+        },
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+          bulletActiveClass: 'custom-bullet-active',
+        },
+        navigation: {
+          nextEl: '#swiperNextBtn',
+          prevEl: '#swiperPrevBtn',
+        },
+      });
     });
   </script>
 </body>
