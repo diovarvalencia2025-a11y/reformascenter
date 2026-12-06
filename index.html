@@ -244,6 +244,12 @@
 
 
   <style>
+    #mainHeader .logo-fondo-barra {
+      background-color: #0b132b;
+      isolation: isolate;
+    }
+    #mainHeader.scrolled .logo-fondo-barra { background-color: #070c1e; }
+    #mainHeader .logo-fondo-barra img { mix-blend-mode: lighten; }
     /* Swiper Coverflow 3D & Stories Style */
     .myProjectsSwiper {
       padding-top: 20px;
@@ -515,7 +521,7 @@
         
         <!-- 1. Logo Oficial que sobresale del Nav y se combina con el Hero -->
         <a href="#inicio" class="relative z-30 flex items-center -mb-8 sm:-mb-10 fade-logo group" style="top: 10px;">
-          <div class="bg-[#070c1e] border-2 border-white/25 p-1.5 shadow-2xl transition-all duration-300 group-hover:scale-105 rounded-b-lg">
+          <div class="logo-fondo-barra border-2 border-white/25 p-1.5 shadow-2xl transition-all duration-300 group-hover:scale-105 rounded-b-lg">
             <img src="imagenes/reformas-center-logo-elegido.png" alt="Reformas Center" width="1254" height="1254" class="h-16 sm:h-20 w-auto object-contain block drop-shadow-lg">
           </div>
         </a>
