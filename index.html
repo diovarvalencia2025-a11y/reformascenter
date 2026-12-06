@@ -135,12 +135,6 @@
               }
             }
           ]
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "5.0",
-          "reviewCount": "28",
-          "bestRating": "5"
         }
       },
       {
@@ -204,22 +198,6 @@
             "description": "Reformas Center - Empresa de reformas integrales en Cambrils. Especialistas en remodelación de apartamentos, chalets, cocinas, baños y terrazas en Cambrils.",
             "keywords": "reformas center, reformas cambrils, reformas integrales cambrils, reforma de cocinas cambrils, reforma de baños cambrils, reforma apartamentos cambrils",
             "contentLocation": { "@type": "Place", "name": "Cambrils, España", "geo": { "@type": "GeoCoordinates", "latitude": 41.067942, "longitude": 1.065758 } }
-          },
-          {
-            "@type": "ImageObject",
-            "contentUrl": "https://www.reformascenter.es/imagenes/carrusel8.webp",
-            "name": "Reforma de Cocina con Isla e Iluminación en Cambrils",
-            "description": "Reformas Center - Empresa de reformas integrales en Cambrils. Especialistas en remodelación de apartamentos, chalets, cocinas, baños y terrazas en Cambrils.",
-            "keywords": "reformas center, reformas cambrils, reformas integrales cambrils, reforma de cocinas cambrils, reforma de baños cambrils, reforma apartamentos cambrils",
-            "contentLocation": { "@type": "Place", "name": "Cambrils, España", "geo": { "@type": "GeoCoordinates", "latitude": 41.067942, "longitude": 1.065758 } }
-          },
-          {
-            "@type": "ImageObject",
-            "contentUrl": "https://www.reformascenter.es/imagenes/carrusel9.webp",
-            "name": "Reforma de Baño con Acabados Porcelánicos en Cambrils",
-            "description": "Reformas Center - Empresa de reformas integrales en Cambrils. Especialistas en remodelación de apartamentos, chalets, cocinas, baños y terrazas en Cambrils.",
-            "keywords": "reformas center, reformas cambrils, reformas integrales cambrils, reforma de cocinas cambrils, reforma de baños cambrils, reforma apartamentos cambrils",
-            "contentLocation": { "@type": "Place", "name": "Cambrils, España", "geo": { "@type": "GeoCoordinates", "latitude": 41.067942, "longitude": 1.065758 } }
           }
         ]
       }
@@ -250,6 +228,8 @@
     }
     #mainHeader.scrolled .logo-fondo-barra { background-color: #070c1e; }
     #mainHeader .logo-fondo-barra img { mix-blend-mode: lighten; }
+    img[src="imagenes/reformas-center-logo-elegido.png"] { filter: url(#logo-azul-acero); }
+    @media (max-width: 639px) { #inicio .hero-content { padding-top: 3.5rem; } }
     /* Swiper Coverflow 3D & Stories Style */
     .myProjectsSwiper {
       padding-top: 20px;
@@ -511,6 +491,18 @@
   </style>
 </head>
 <body class="bg-white text-slate-800 font-sans antialiased selection:bg-gold-500 selection:text-navy-950">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="logo-azul-acero" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="matrix"
+          values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -2.4 0.5 1.9 0 -0.07" result="blueChroma"/>
+        <feColorMatrix in="SourceGraphic" type="matrix"
+          values=".71 .12 .05 0 0  .11 .58 .08 0 0  .09 .19 .52 0 0  0 0 0 1 0" result="steel"/>
+        <feComposite in="steel" in2="blueChroma" operator="in" result="tinted"/>
+        <feComposite in="tinted" in2="SourceGraphic" operator="over"/>
+      </filter>
+    </defs>
+  </svg>
 
   <!-- ==============================================
        HEADER / NAVBAR (ANIMACIÓN EDITORIAL, DESTELLO Y LÍNEA VIVA)
@@ -590,7 +582,7 @@
     <div class="absolute inset-0 z-0 bg-cover bg-center" style="background-image: url('imagenes/hero.webp');"></div>
     <div class="absolute inset-0 z-0" style="background: linear-gradient(90deg, rgba(7, 12, 29, 0.96) 0%, rgba(7, 12, 29, 0.88) 42%, rgba(7, 12, 29, 0.45) 72%, rgba(7, 12, 29, 0.08) 100%);"></div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28 w-full hero-content">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
         <div class="lg:col-span-8 space-y-6">
@@ -623,9 +615,9 @@
             </div>
 
             <!-- — TARRAGONA • REUS • CAMBRILS — con líneas laterales -->
-            <div class="flex items-center justify-center gap-3 sm:gap-4 text-[10px] sm:text-xs font-medium uppercase tracking-[0.28em] text-slate-200">
+            <div class="flex items-center justify-center gap-3 sm:gap-4 text-[10px] sm:text-xs font-medium uppercase tracking-[0.28em] text-slate-200 text-center">
               <span class="h-[1px] w-7 sm:w-10 bg-gradient-to-r from-transparent to-gold-500/80"></span>
-              <span>TARRAGONA <span class="text-gold-400 mx-1">•</span> REUS <span class="text-gold-400 mx-1">•</span> CAMBRILS</span>
+              <span>TARRAGONA <span class="text-gold-400 mx-1">•</span> REUS <span class="text-gold-400 mx-1">•</span> CAMBRILS <span class="whitespace-nowrap">Y ALREDEDORES</span></span>
               <span class="h-[1px] w-7 sm:w-10 bg-gradient-to-l from-transparent to-gold-500/80"></span>
             </div>
           </div>
@@ -643,7 +635,7 @@
 
           <!-- Párrafo descriptivo -->
           <p class="text-slate-300 text-base sm:text-lg font-normal leading-relaxed max-w-2xl">
-            En <strong class="text-white">Reformas Center</strong>, nos especializamos en remodelar y construir nuevos espacios para tu hogar en <strong class="text-white">Tarragona, Reus y Cambrils</strong>. Nuestro equipo está siempre comprometido en brindarte <strong class="text-white">seguridad, calidad y satisfacción</strong> garantizada en cada proyecto.
+            En <strong class="text-white">Reformas Center</strong>, nos especializamos en remodelar y construir nuevos espacios para tu hogar en <strong class="text-white">Tarragona, Reus, Cambrils y alrededores</strong>. Nuestro equipo está siempre comprometido en brindarte <strong class="text-white">seguridad, calidad y satisfacción</strong> garantizada en cada proyecto.
           </p>
 
           <!-- Botones de Acción con Hover Suave y Refinado -->
@@ -847,91 +839,91 @@
           <!-- Slide 1 -->
           <div class="swiper-slide !w-[270px] sm:!w-[310px] md:!w-[340px]">
             <div class="relative rounded-3xl overflow-hidden aspect-[9/14] bg-navy-900 border border-white/10 shadow-2xl group transition-all duration-300">
-              <img src="imagenes/carrusel1.webp" alt="Reformas Center en Tarragona. Especialistas en reformas integrales de viviendas, cocinas y baños en Tarragona" data-geo-city="Tarragona" data-geo-lat="41.1172" data-geo-lng="1.2546" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <button type="button" class="gallery-zoom" aria-haspopup="dialog"><img src="imagenes/carrusel1.webp" alt="Reformas Center en Tarragona. Especialistas en reformas integrales de viviendas, cocinas y baños en Tarragona" data-geo-city="Tarragona" data-geo-lat="41.1172" data-geo-lng="1.2546" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></button>
             </div>
           </div>
 
           <!-- Slide 2 -->
           <div class="swiper-slide !w-[270px] sm:!w-[310px] md:!w-[340px]">
             <div class="relative rounded-3xl overflow-hidden aspect-[9/14] bg-navy-900 border border-white/10 shadow-2xl group transition-all duration-300">
-              <img src="imagenes/carrusel2.webp" alt="Reforma de baños en Tarragona - Plato de ducha, mampara y hornacinas por Reformas Center" data-geo-city="Tarragona" data-geo-lat="41.1172" data-geo-lng="1.2546" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <button type="button" class="gallery-zoom" aria-haspopup="dialog"><img src="imagenes/carrusel2.webp" alt="Reforma de baños en Tarragona - Plato de ducha, mampara y hornacinas por Reformas Center" data-geo-city="Tarragona" data-geo-lat="41.1172" data-geo-lng="1.2546" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></button>
             </div>
           </div>
 
           <!-- Slide 3 -->
           <div class="swiper-slide !w-[270px] sm:!w-[310px] md:!w-[340px]">
             <div class="relative rounded-3xl overflow-hidden aspect-[9/14] bg-navy-900 border border-white/10 shadow-2xl group transition-all duration-300">
-              <img src="imagenes/carrusel3.webp" alt="Reforma de cocinas en Tarragona - Mobiliario a medida y encimera negra por Reformas Center" data-geo-city="Tarragona" data-geo-lat="41.1172" data-geo-lng="1.2546" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <button type="button" class="gallery-zoom" aria-haspopup="dialog"><img src="imagenes/carrusel3.webp" alt="Reforma de cocinas en Tarragona - Mobiliario a medida y encimera negra por Reformas Center" data-geo-city="Tarragona" data-geo-lat="41.1172" data-geo-lng="1.2546" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></button>
             </div>
           </div>
 
           <!-- Slide 4 -->
           <div class="swiper-slide !w-[270px] sm:!w-[310px] md:!w-[340px]">
             <div class="relative rounded-3xl overflow-hidden aspect-[9/14] bg-navy-900 border border-white/10 shadow-2xl group transition-all duration-300">
-              <img src="imagenes/carrusel4.webp" alt="Reformas Center en Reus - Reforma de baños de diseño con suelo hidráulico y grifería dorada en Reus" data-geo-city="Reus" data-geo-lat="41.1556" data-geo-lng="1.1076" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <button type="button" class="gallery-zoom" aria-haspopup="dialog"><img src="imagenes/carrusel4.webp" alt="Reformas Center en Reus - Reforma de baños de diseño con suelo hidráulico y grifería dorada en Reus" data-geo-city="Reus" data-geo-lat="41.1556" data-geo-lng="1.1076" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></button>
             </div>
           </div>
 
           <!-- Slide 5 -->
           <div class="swiper-slide !w-[270px] sm:!w-[310px] md:!w-[340px]">
             <div class="relative rounded-3xl overflow-hidden aspect-[9/14] bg-navy-900 border border-white/10 shadow-2xl group transition-all duration-300">
-              <img src="imagenes/carrusel5.webp" alt="Reforma de cocinas en Reus - Encimera de granito negro y fregadero bajo encimera por Reformas Center" data-geo-city="Reus" data-geo-lat="41.1556" data-geo-lng="1.1076" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <button type="button" class="gallery-zoom" aria-haspopup="dialog"><img src="imagenes/carrusel5.webp" alt="Reforma de cocinas en Reus - Encimera de granito negro y fregadero bajo encimera por Reformas Center" data-geo-city="Reus" data-geo-lat="41.1556" data-geo-lng="1.1076" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></button>
             </div>
           </div>
 
           <!-- Slide 6 -->
           <div class="swiper-slide !w-[270px] sm:!w-[310px] md:!w-[340px]">
             <div class="relative rounded-3xl overflow-hidden aspect-[9/14] bg-navy-900 border border-white/10 shadow-2xl group transition-all duration-300">
-              <img src="imagenes/carrusel6.webp" alt="Reformas integrales en Reus - Escalera volada en madera e iluminación LED por Reformas Center" data-geo-city="Reus" data-geo-lat="41.1556" data-geo-lng="1.1076" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <button type="button" class="gallery-zoom" aria-haspopup="dialog"><img src="imagenes/carrusel6.webp" alt="Reformas integrales en Reus - Escalera volada en madera e iluminación LED por Reformas Center" data-geo-city="Reus" data-geo-lat="41.1556" data-geo-lng="1.1076" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></button>
             </div>
           </div>
 
           <!-- Slide 7 -->
           <div class="swiper-slide !w-[270px] sm:!w-[310px] md:!w-[340px]">
             <div class="relative rounded-3xl overflow-hidden aspect-[9/14] bg-navy-900 border border-white/10 shadow-2xl group transition-all duration-300">
-              <img src="imagenes/carrusel7.webp" alt="Reformas Center en Cambrils - Reforma de baño completo y alicatado porcelánico en Cambrils" data-geo-city="Cambrils" data-geo-lat="41.0679" data-geo-lng="1.0658" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <button type="button" class="gallery-zoom" aria-haspopup="dialog"><img src="imagenes/carrusel7.webp" alt="Reformas Center en Cambrils - Reforma de baño completo y alicatado porcelánico en Cambrils" data-geo-city="Cambrils" data-geo-lat="41.0679" data-geo-lng="1.0658" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></button>
             </div>
           </div>
 
           <!-- Slide 8 -->
           <div class="swiper-slide !w-[270px] sm:!w-[310px] md:!w-[340px]">
             <div class="relative rounded-3xl overflow-hidden aspect-[9/14] bg-navy-900 border border-white/10 shadow-2xl group transition-all duration-300">
-              <img src="imagenes/carrusel8.webp" alt="Reforma de cocinas en Cambrils - Isla central de mármol e iluminación por Reformas Center" data-geo-city="Cambrils" data-geo-lat="41.0679" data-geo-lng="1.0658" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <button type="button" class="gallery-zoom" aria-haspopup="dialog"><img src="imagenes/prueba-cocina-encimera-madera.webp" alt="Cocina blanca con encimera de madera y frente oscuro" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></button>
             </div>
           </div>
 
           <!-- Slide 9 -->
           <div class="swiper-slide !w-[270px] sm:!w-[310px] md:!w-[340px]">
             <div class="relative rounded-3xl overflow-hidden aspect-[9/14] bg-navy-900 border border-white/10 shadow-2xl group transition-all duration-300">
-              <img src="imagenes/carrusel9.webp" alt="Reforma de baños y apartamentos en Cambrils - Pavimento porcelánico y sanitarios por Reformas Center" data-geo-city="Cambrils" data-geo-lat="41.0679" data-geo-lng="1.0658" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <button type="button" class="gallery-zoom gallery-zoom--bedroom" aria-haspopup="dialog"><img src="imagenes/prueba-dormitorio.webp" alt="Dormitorio con cabecero de madera y suelo claro" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700"></button>
             </div>
           </div>
 
           <!-- Slide 10 -->
           <div class="swiper-slide !w-[270px] sm:!w-[310px] md:!w-[340px]">
             <div class="relative rounded-3xl overflow-hidden aspect-[9/14] bg-navy-900 border border-white/10 shadow-2xl group transition-all duration-300">
-              <img src="imagenes/galeria-cocina-blanca.webp" alt="Cocina blanca con encimera clara y placa de inducción" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <button type="button" class="gallery-zoom gallery-zoom--workspace" aria-haspopup="dialog"><img src="imagenes/prueba-zona-trabajo.webp" alt="Zona de trabajo con escritorio y estantes" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700"></button>
             </div>
           </div>
 
           <!-- Slide 11 -->
           <div class="swiper-slide !w-[270px] sm:!w-[310px] md:!w-[340px]">
             <div class="relative rounded-3xl overflow-hidden aspect-[9/14] bg-navy-900 border border-white/10 shadow-2xl group transition-all duration-300">
-              <img src="imagenes/galeria-bano-ducha.webp" alt="Baño con mampara de ducha y mueble de lavabo" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <button type="button" class="gallery-zoom" aria-haspopup="dialog"><img src="imagenes/galeria-bano-ducha.webp" alt="Baño con mampara de ducha y mueble de lavabo" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></button>
             </div>
           </div>
 
           <!-- Slide 12 -->
           <div class="swiper-slide !w-[270px] sm:!w-[310px] md:!w-[340px]">
             <div class="relative rounded-3xl overflow-hidden aspect-[9/14] bg-navy-900 border border-white/10 shadow-2xl group transition-all duration-300">
-              <img src="imagenes/galeria-salon-suelo-madera.webp" alt="Salón reformado con suelo de acabado madera" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <button type="button" class="gallery-zoom" aria-haspopup="dialog"><img src="imagenes/prueba-salon-comedor.webp" alt="Vista amplia del salón-comedor con suelo de madera" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></button>
             </div>
           </div>
 
           <!-- Slide 13 -->
           <div class="swiper-slide !w-[270px] sm:!w-[310px] md:!w-[340px]">
             <div class="relative rounded-3xl overflow-hidden aspect-[9/14] bg-navy-900 border border-white/10 shadow-2xl group transition-all duration-300">
-              <img src="imagenes/galeria-cocina-muebles-madera.webp" alt="Cocina con muebles de madera y encimera oscura" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <button type="button" class="gallery-zoom" aria-haspopup="dialog"><img src="imagenes/galeria-cocina-muebles-madera.webp" alt="Cocina con muebles de madera y encimera oscura" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></button>
             </div>
           </div>
 
@@ -1083,68 +1075,29 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
+      <div class="grid grid-cols-1 gap-5 lg:gap-6">
         
-        <!-- Opinión 1 -->
-        <div class="review-card-luxury p-7 sm:p-8 rounded-2xl space-y-5 flex flex-col justify-between">
-          <div class="space-y-4">
-            <div class="flex items-center gap-4">
-              <div class="review-avatar-ring w-12 h-12 rounded-full text-gold-400 flex items-center justify-center font-extrabold text-sm tracking-wider shrink-0">
-                LM
-              </div>
-              <div>
-                <h4 class="font-bold text-base text-white tracking-wide">Laura Martínez</h4>
-                <div class="flex text-gold-400 text-xs gap-1 mt-1 drop-shadow-[0_0_6px_rgba(240,199,117,0.45)]">
-                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                </div>
-              </div>
-            </div>
-            <p class="text-slate-100 text-xs sm:text-sm leading-relaxed italic font-normal">
-              "Un trabajo impecable. Transformaron completamente nuestra cocina y el resultado ha superado nuestras expectativas. Muy profesionales y cercanos en todo momento."
-            </p>
-          </div>
-        </div>
-
-        <!-- Opinión 2 -->
-        <div class="review-card-luxury p-7 sm:p-8 rounded-2xl space-y-5 flex flex-col justify-between">
-          <div class="space-y-4">
-            <div class="flex items-center gap-4">
-              <div class="review-avatar-ring w-12 h-12 rounded-full text-gold-400 flex items-center justify-center font-extrabold text-sm tracking-wider shrink-0">
-                JR
-              </div>
-              <div>
-                <h4 class="font-bold text-base text-white tracking-wide">Javier R.</h4>
-                <div class="flex text-gold-400 text-xs gap-1 mt-1 drop-shadow-[0_0_6px_rgba(240,199,117,0.45)]">
-                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                </div>
-              </div>
-            </div>
-            <p class="text-slate-100 text-xs sm:text-sm leading-relaxed italic font-normal">
-              "Reformaron nuestro baño y no podemos estar más contentos. Cumplieron los plazos, la calidad es excelente y el trato fue de 10."
-            </p>
-          </div>
-        </div>
-
-        <!-- Opinión 3 -->
-        <div class="review-card-luxury p-7 sm:p-8 rounded-2xl space-y-5 flex flex-col justify-between">
-          <div class="space-y-4">
-            <div class="flex items-center gap-4">
-              <div class="review-avatar-ring w-12 h-12 rounded-full text-gold-400 flex items-center justify-center font-extrabold text-sm tracking-wider shrink-0">
-                SL
-              </div>
-              <div>
-                <h4 class="font-bold text-base text-white tracking-wide">Sandra López</h4>
-                <div class="flex text-gold-400 text-xs gap-1 mt-1 drop-shadow-[0_0_6px_rgba(240,199,117,0.45)]">
-                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                </div>
-              </div>
-            </div>
-            <p class="text-slate-100 text-xs sm:text-sm leading-relaxed italic font-normal">
-              "Nos hicieron la reforma integral de la vivienda y fue una experiencia muy positiva. Siempre atentos y resolviendo cualquier duda. Sin duda, los recomendamos."
-            </p>
-          </div>
-        </div>
-
+        <article class="review-card-luxury p-7 sm:p-8 rounded-2xl space-y-4">
+          <h3 class="font-bold text-base text-white">Helena</h3>
+          <p class="text-gold-400 text-sm font-bold">10/10</p>
+          <p class="text-slate-100 text-sm font-semibold">«Reformas center genial empresa»</p>
+          <blockquote class="text-slate-100 text-sm leading-relaxed">«Me gustaría agradecer a Andrés y todo su equipo como me han asesorado para la reforma de mi piso y como lo han ejecutado de bien. Son profesionales de los pies a la cabeza y muy trabajadores, incluso venían fines de semana. Yo repetiría con ellos y los recomiendo a todo el mundo. Quedaréis muy satisfechos 😊»</blockquote>
+          <p class="text-slate-200 text-xs"><time datetime="2026-11-20">20 de noviembre de 2026</time> · Fuente: Pintor24</p>
+        </article>
+        <article class="review-card-luxury p-7 sm:p-8 rounded-2xl space-y-4">
+          <h3 class="font-bold text-base text-white">Xavier</h3>
+          <p class="text-gold-400 text-sm font-bold">10/10</p>
+          <p class="text-slate-100 text-sm font-semibold">«Excelente profesional»</p>
+          <blockquote class="text-slate-100 text-sm leading-relaxed">«Excelentes profesionales. Han realizado un trabajo magnífico en una reforma integral de una vivienda. Han cumplido con los plazos y el resultado no podía ser mejor. Los volveré a contactar sin duda si necesito nuevamente un servicio de reforma. Muchas gracias por todo!!!»</blockquote>
+          <p class="text-slate-200 text-xs"><time datetime="2026-05-19">19 de mayo de 2026</time> · Fuente: Pintor24</p>
+        </article>
+        <article class="review-card-luxury p-7 sm:p-8 rounded-2xl space-y-4">
+          <h3 class="font-bold text-base text-white">Laura</h3>
+          <p class="text-gold-400 text-sm font-bold">10/10</p>
+          <p class="text-slate-100 text-sm font-semibold">«100% satisfecha»</p>
+          <blockquote class="text-slate-100 text-sm leading-relaxed">«Desde el primer encuentro para poder darme un presupuesto, el día en el que nos acompañó a comprar los materiales, el primer día de trabajo, hasta el último día del proyecto, Andrés fue puntual, de fiar, responsable y profesional. Es la primera vez en muchas reformas que he visto o vivido, que no he tenido que preocuparme por si los trabajadores vendrían, desaparecerían o harían un trabajo a medias o de mala calidad. Trabajaron todos los días, fin de semana incluido, cuando hacía falta, para terminar a plazo y según lo prometido. Además Andrés tiene gusto y experiencia, nos asesoró en muchas cosas y me alegro haberlo escuchado. Tiene personal, así nos pudieron asistir en el total de la obra. Cada extra fue discutido de antemano, así al final no hubo sorpresas. Trabajaron muy limpio y prestaron atención a cada detalle. Nos dejaron la casa preciosa. Los recomiendo 100% , si volviera a hacer reformas, no me lo pensaría dos veces.»</blockquote>
+          <p class="text-slate-200 text-xs"><time datetime="2026-01-15">15 de enero de 2026</time> · Fuente: Pintor24</p>
+        </article>
       </div>
 
     </div>
@@ -1625,5 +1578,67 @@
       });
     });
   </script>
+<style>
+  .gallery-zoom { display: block; width: 100%; height: 100%; cursor: zoom-in; }
+  .gallery-zoom--bedroom { display: grid; align-items: center; }
+  .gallery-zoom--bedroom img { height: 84%; object-position: 63% center; }
+  .gallery-zoom--workspace img { object-position: 18% center; }
+  .gallery-zoom:focus-visible { outline: 3px solid #e6b365; outline-offset: -4px; }
+  #gallery-viewer { position: fixed; inset: 0; margin: auto; width: fit-content; max-width: 94vw; max-height: 94dvh; padding: 3rem .5rem .5rem; border: 0; border-radius: .75rem; background: #0b1224; color: white; }
+  #gallery-viewer::backdrop { background: rgba(3, 7, 18, .88); }
+  #gallery-viewer img { display: block; width: auto; height: auto; max-width: 90vw; max-height: calc(94dvh - 3.5rem); object-fit: contain; }
+  #gallery-viewer button { position: absolute; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #0b1224e8; color: white; font-size: 1.65rem; }
+  #gallery-viewer button:focus-visible { outline: 2px solid #e6b365; }
+  #gallery-viewer .gallery-close { top: .15rem; right: .5rem; }
+  #gallery-viewer .gallery-arrow { top: calc(50% + 1.25rem); transform: translateY(-50%); }
+  #gallery-viewer [data-step="-1"] { left: .65rem; }
+  #gallery-viewer [data-step="1"] { right: .65rem; }
+</style>
+<dialog id="gallery-viewer" aria-label="Foto ampliada">
+  <form method="dialog"><button type="submit" class="gallery-close" aria-label="Cerrar foto" autofocus>×</button></form>
+  <button type="button" class="gallery-arrow" data-step="-1" aria-label="Foto anterior">‹</button>
+  <img alt="">
+  <button type="button" class="gallery-arrow" data-step="1" aria-label="Foto siguiente">›</button>
+  <span class="sr-only" aria-live="polite"></span>
+</dialog>
+<script>
+  const galleryViewer = document.getElementById('gallery-viewer');
+  const galleryViewerImage = galleryViewer.querySelector('img');
+  const projectsGallery = document.querySelector('.myProjectsSwiper');
+  const galleryPhotos = Array.from(projectsGallery.querySelectorAll('.gallery-zoom img'));
+  const galleryPosition = galleryViewer.querySelector('[aria-live]');
+  let galleryIndex = 0;
+
+  function showGalleryPhoto(index) {
+    galleryIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+    const photo = galleryPhotos[galleryIndex];
+    galleryViewerImage.alt = photo.alt;
+    galleryViewerImage.src = photo.currentSrc || photo.src;
+    galleryPosition.textContent = 'Foto ' + (galleryIndex + 1) + ' de ' + galleryPhotos.length + '. ' + photo.alt;
+  }
+
+  projectsGallery.addEventListener('click', (event) => {
+    const button = event.target.closest('.gallery-zoom');
+    if (!button || projectsGallery.swiper?.allowClick === false) return;
+    const photo = button.querySelector('img');
+    const index = galleryPhotos.findIndex((item) => item.src === photo.src);
+    if (index < 0) return;
+    galleryViewer.showModal();
+    showGalleryPhoto(index);
+  });
+
+  galleryViewer.querySelectorAll('[data-step]').forEach((button) => {
+    button.addEventListener('click', () => showGalleryPhoto(galleryIndex + Number(button.dataset.step)));
+  });
+
+  galleryViewer.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showGalleryPhoto(galleryIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+  galleryViewer.addEventListener('click', (event) => {
+    if (event.target === galleryViewer) galleryViewer.close();
+  });
+</script>
 </body>
 </html>
